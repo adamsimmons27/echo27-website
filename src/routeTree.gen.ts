@@ -27,6 +27,7 @@ import { Route as HvacMarketingRouteImport } from './routes/hvac-marketing'
 import { Route as LocalServicesRouteImport } from './routes/local-services'
 import { Route as MetaAdsRouteImport } from './routes/meta-ads'
 import { Route as NotALeadsProblemRouteImport } from './routes/not-a-leads-problem'
+import { Route as PhysioChiroMarketingRouteImport } from './routes/physio-chiro-marketing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SaasRouteImport } from './routes/saas'
 import { Route as TorontoRouteImport } from './routes/toronto'
@@ -129,6 +130,11 @@ const NotALeadsProblemRoute = NotALeadsProblemRouteImport.update({
   path: '/not-a-leads-problem',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhysioChiroMarketingRoute = PhysioChiroMarketingRouteImport.update({
+  id: '/physio-chiro-marketing',
+  path: '/physio-chiro-marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/local-services': typeof LocalServicesRoute
   '/meta-ads': typeof MetaAdsRoute
   '/not-a-leads-problem': typeof NotALeadsProblemRoute
+  '/physio-chiro-marketing': typeof PhysioChiroMarketingRoute
   '/privacy': typeof PrivacyRoute
   '/saas': typeof SaasRoute
   '/toronto': typeof TorontoRoute
@@ -237,6 +244,7 @@ export interface FileRoutesByTo {
   '/local-services': typeof LocalServicesRoute
   '/meta-ads': typeof MetaAdsRoute
   '/not-a-leads-problem': typeof NotALeadsProblemRoute
+  '/physio-chiro-marketing': typeof PhysioChiroMarketingRoute
   '/privacy': typeof PrivacyRoute
   '/saas': typeof SaasRoute
   '/toronto': typeof TorontoRoute
@@ -269,6 +277,7 @@ export interface FileRoutesById {
   '/local-services': typeof LocalServicesRoute
   '/meta-ads': typeof MetaAdsRoute
   '/not-a-leads-problem': typeof NotALeadsProblemRoute
+  '/physio-chiro-marketing': typeof PhysioChiroMarketingRoute
   '/privacy': typeof PrivacyRoute
   '/saas': typeof SaasRoute
   '/toronto': typeof TorontoRoute
@@ -302,6 +311,7 @@ export interface FileRouteTypes {
     | '/local-services'
     | '/meta-ads'
     | '/not-a-leads-problem'
+    | '/physio-chiro-marketing'
     | '/privacy'
     | '/saas'
     | '/toronto'
@@ -333,6 +343,7 @@ export interface FileRouteTypes {
     | '/local-services'
     | '/meta-ads'
     | '/not-a-leads-problem'
+    | '/physio-chiro-marketing'
     | '/privacy'
     | '/saas'
     | '/toronto'
@@ -364,6 +375,7 @@ export interface FileRouteTypes {
     | '/local-services'
     | '/meta-ads'
     | '/not-a-leads-problem'
+    | '/physio-chiro-marketing'
     | '/privacy'
     | '/saas'
     | '/toronto'
@@ -396,6 +408,7 @@ export interface RootRouteChildren {
   LocalServicesRoute: typeof LocalServicesRoute
   MetaAdsRoute: typeof MetaAdsRoute
   NotALeadsProblemRoute: typeof NotALeadsProblemRoute
+  PhysioChiroMarketingRoute: typeof PhysioChiroMarketingRoute
   PrivacyRoute: typeof PrivacyRoute
   SaasRoute: typeof SaasRoute
   TorontoRoute: typeof TorontoRoute
@@ -537,6 +550,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotALeadsProblemRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/physio-chiro-marketing': {
+      id: '/physio-chiro-marketing'
+      path: '/physio-chiro-marketing'
+      fullPath: '/physio-chiro-marketing'
+      preLoaderRoute: typeof PhysioChiroMarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -636,6 +656,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocalServicesRoute: LocalServicesRoute,
   MetaAdsRoute: MetaAdsRoute,
   NotALeadsProblemRoute: NotALeadsProblemRoute,
+  PhysioChiroMarketingRoute: PhysioChiroMarketingRoute,
   PrivacyRoute: PrivacyRoute,
   SaasRoute: SaasRoute,
   TorontoRoute: TorontoRoute,
