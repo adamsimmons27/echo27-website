@@ -29,56 +29,57 @@ const STORIES: Story[] = [
 ];
 
 export const physio = {
-  cta: { label: "Book a Call", long: "Book a Strategy Call", targetId: "book", note: "Thirty minutes about your clinic. No pitch deck." },
+  cta: { label: "Book a Call", long: "Book a Strategy Call", targetId: "book", note: "Thirty minutes about your clinic and the stories in it. No pitch deck." },
   hero: {
     eyebrow: "For physiotherapy and chiropractic clinics in the GTA",
-    headline: "We run all of your marketing.",
-    mark: "You run the clinic.",
+    headline: "Your clinic is full of stories.",
+    mark: "We tell them.",
     subhead:
-      "Google and Meta ads, social media, and a videographer at your clinic once a month to capture real patient stories. One team, one monthly program, and marketing you never have to think about again.",
+      "Every month a videographer comes to your clinic and films one patient telling the story of their recovery. We turn that story into your ads and your social, and we run all of it. You treat patients. Your best stories bring in the next ones.",
     watch: "Watch this first",
     reassurance: "The call is for both of us to work out whether this is worth doing.",
   },
   offer: {
     eyebrow: "The offer",
-    header: "One monthly program. Everything your clinic needs to grow.",
-    intro: "You do not hire an ads person, a social person, and a videographer. You get all three, working from the same plan, every month.",
+    header: "All of your marketing, built around one true story a month.",
+    intro: "Most clinic marketing starts with a list of treatments. Ours starts with a person who got better in your rooms. The story comes first. The ads and the social carry it.",
     parts: [
-      { tone: "bg-sky", title: "Google and Meta ads", body: "We run your ads, every week, built around the conditions you treat and the neighbourhoods you serve. New patient inquiries, tracked to booked appointments." },
-      { tone: "bg-mint", title: "Social media, managed", body: "Planned, posted, and answered for you. Built from what actually happens in your clinic, so it sounds like you, not a template." },
-      { tone: "bg-peach", title: "A videographer, once a month", body: "ByNic comes to your clinic and films a real patient telling their recovery story. That video feeds the ads and the social for the month." },
+      { tone: "bg-peach", title: "The story", body: "A videographer at your clinic once a month, filming a real patient and a real session. Ten minutes in their own words becomes the piece everything else is built on." },
+      { tone: "bg-sky", title: "The reach", body: "Google and Meta ads, run every week, that put that story in front of the people in your area who are living the same problem right now." },
+      { tone: "bg-mint", title: "The presence", body: "Social media planned, posted, and answered for you, so the month's story keeps showing up long after the shoot." },
     ],
   },
   problem: {
-    header: "You did not open a clinic to run a marketing department.",
-    intro: "But somewhere along the way it became your job. The quiet weeks, the half-finished Instagram, the ads you meant to look at. All of it sitting in the back of your mind between patients.",
+    header: "The best things that happen in your clinic never leave the room.",
+    intro: "Someone walks in afraid they will never run again and walks out months later planning a race. You see it every week. Nobody else does. Online, your clinic is a list of services and a star rating, the same as the one down the street.",
     feelings: [
-      { title: "The Sunday night math.", body: "Counting the week's bookings and wondering whether the next few weeks will be full or quiet." },
-      { title: "The clinic nobody sees.", body: "Great care happens inside your rooms every day. Online, your clinic looks like every other clinic on the street." },
-      { title: "The thing you never get to.", body: "Posting when you remember. Ads you set up once. Marketing that only moves when you push it." },
+      { title: "The stories stay inside.", body: "Every recovery you have been part of is proof that your approach works. Right now it lives in a chart and in one patient's memory." },
+      { title: "The marketing says nothing.", body: "Stock photos, a treatment list, and a book-now button. It tells a stranger in pain nothing about whether you can help them." },
+      { title: "And it is still your job.", body: "Posting when you remember, ads you set up once, the Sunday night count of next week's bookings. All of it on you, between patients." },
     ],
   },
   after: {
     eyebrow: "What changes",
-    header: "Picture your clinic three months from now.",
+    header: "Picture your clinic three months from now, with three stories told.",
+    intro: "Three patients have told their stories. Three months of ads and posts have carried them. Here is what is different.",
     cards: [
-      { tone: "bg-sky", title: "New patients arrive already trusting you.", body: "They watched someone with their exact problem get better in your rooms. The first appointment starts with confidence, not convincing." },
-      { tone: "bg-mint", title: "Your clinic finally looks the way it feels.", body: "Real people, your real team, your actual space. Not stock photos and a list of treatments." },
-      { tone: "bg-peach", title: "Marketing stops living in your head.", body: "It shows up every month whether you think about it or not. You look at one short report and get back to your patients." },
+      { tone: "bg-sky", title: "New patients arrive already trusting you.", body: "They watched someone with their exact problem get better in your rooms, told by that person. The first appointment starts with confidence, not convincing." },
+      { tone: "bg-mint", title: "Your clinic has a voice.", body: "Not a template and not a treatment list. Real people, your real team, your actual space, and a new chapter every month." },
+      { tone: "bg-peach", title: "Marketing stops living in your head.", body: "A story gets told whether you think about it or not. You look at one short report and get back to your patients." },
     ],
     photo: { src: "/images/physio/alex-coaching-natasha.jpg", alt: "A practitioner coaching a client through a movement during a filmed session" },
   },
   story: {
-    eyebrow: "The idea at the centre",
-    header: "One real recovery, told by the person who lived it.",
-    body: "Kind words about your clinic are nice. A stranger in pain needs to hear someone say: I was where you are, here is what happened, and here is where I am now. That is what we film, once a month, at your clinic.",
-    how: ["We come to you and film a real session with a patient who wants to share their story.", "We sit with them for ten minutes and let them tell it in their own words.", "You get a short, finished video you will be proud to put anywhere."],
+    eyebrow: "Why stories",
+    header: "Nobody books because of a treatment list. They book because of someone like them.",
+    body: "Kind words about your clinic are nice. A stranger in pain needs to hear someone say: I was where you are, here is what happened, and here is where I am now. A story like that does what no ad copy and no star rating can. It lets a person see themselves getting better, before they ever call.",
+    how: ["Where they started: the pain, the fear, the things they had stopped doing.", "What it was actually like to be treated by you, in your rooms, with your team.", "Where they are now, said in their own words, on camera, with nothing scripted."],
     photos: [
       { src: "/images/physio/anthony-session-floor.jpg", alt: "A practitioner guiding a client through a shoulder exercise during a filmed session", tall: false },
       { src: "/images/physio/natasha-interview-bts.jpg", alt: "Behind the scenes of a patient interview, with the camera set up in front of her", tall: true },
     ],
-    credit: "Video production by ByNic, who specialise in natural transformation stories.",
-    moreHeader: "What the monthly video looks like",
+    credit: "Filmed by ByNic, who specialise in natural transformation stories. No scripts, no actors, small crew.",
+    moreHeader: "Three stories, told the way we tell them",
   },
   results: {
     eyebrow: "What it tends to look like in numbers",
@@ -89,13 +90,14 @@ export const physio = {
     disclaimer: "Planning ranges, not guarantees. Every clinic is different. We set expectations for yours on the call.",
   },
   proof: {
-    eyebrow: "From a clinic owner",
-    header: "Justin runs The Physio Loft in Toronto.",
+    eyebrow: "Proof",
+    header: "What it looks like for a clinic that already works with us.",
+    intro: "The ranges we plan around, and a Toronto physio clinic owner in his own words.",
   },
   closing: {
     eyebrow: "Book a call",
-    header: "Let's talk about your clinic.",
-    body: "Thirty minutes. Where your patients come from today, what a month with us would feel like, and whether it makes sense to work together. If it does not, we will say so.",
+    header: "Tell us about your clinic.",
+    body: "Thirty minutes. The patients you are proudest of, where your new patients come from today, and whether it makes sense to work together. If it does not, we will say so.",
   },
   form: {
     submit: "Book a Call",
@@ -113,6 +115,21 @@ export const physio = {
 };
 
 const WEBHOOK_URL = import.meta.env.VITE_GHL_WEBHOOK_URL as string | undefined;
+
+/** Section header across the full width: eyebrow and headline on the left, the intro beside it on the right. */
+function SectionHead({ id, eyebrow, header, intro, dark = false }: { id: string; eyebrow?: string; header: string; intro?: string; dark?: boolean }) {
+  return (
+    <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div className="lg:col-span-7">
+        {eyebrow && <p className={`${dark ? "eyebrow-dark" : "eyebrow"} mb-6`}>{eyebrow}</p>}
+        <h2 id={id} className="headline headline-lg">
+          {header}
+        </h2>
+      </div>
+      {intro && <p className={`lede lg:col-span-5 ${dark ? "text-white" : "text-muted-foreground"}`}>{intro}</p>}
+    </div>
+  );
+}
 
 export function PhysioChiroLanding() {
   const c = physio;
@@ -162,13 +179,7 @@ export function PhysioChiroLanding() {
 
         {/* The offer */}
         <Section id="offer" tone="light" labelledBy="physio-offer" className="pt-0 sm:pt-0 lg:pt-0">
-          <div className="max-w-[60ch]">
-            <p className="eyebrow mb-6">{c.offer.eyebrow}</p>
-            <h2 id="physio-offer" className="headline headline-lg">
-              {c.offer.header}
-            </h2>
-            <p className="lede mt-5 text-muted-foreground">{c.offer.intro}</p>
-          </div>
+          <SectionHead id="physio-offer" eyebrow={c.offer.eyebrow} header={c.offer.header} intro={c.offer.intro} />
           <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
             {c.offer.parts.map((p) => (
               <li key={p.title} className={`${p.tone} p-6 md:p-7`}>
@@ -182,12 +193,7 @@ export function PhysioChiroLanding() {
 
         {/* The owner's month today */}
         <Section id="today" tone="dark" labelledBy="physio-today">
-          <div className="max-w-[60ch]">
-            <h2 id="physio-today" className="headline headline-lg">
-              {c.problem.header}
-            </h2>
-            <p className="lede mt-5 text-white">{c.problem.intro}</p>
-          </div>
+          <SectionHead id="physio-today" header={c.problem.header} intro={c.problem.intro} dark />
           <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
             {c.problem.feelings.map((k) => (
               <li key={k.title} className="bg-surface p-6 text-foreground md:p-7">
@@ -201,13 +207,10 @@ export function PhysioChiroLanding() {
 
         {/* What changes */}
         <Section id="after" tone="light" labelledBy="physio-after">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <SectionHead id="physio-after" eyebrow={c.after.eyebrow} header={c.after.header} intro={c.after.intro} />
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="eyebrow mb-6">{c.after.eyebrow}</p>
-              <h2 id="physio-after" className="headline headline-lg">
-                {c.after.header}
-              </h2>
-              <ul className="slab slab-grid mt-10 grid-cols-1" data-stagger>
+              <ul className="slab slab-grid grid-cols-1" data-stagger>
                 {c.after.cards.map((k) => (
                   <li key={k.title} className={`${k.tone} p-6 md:p-7`}>
                     <h3 className="headline headline-md">{k.title}</h3>
@@ -225,13 +228,13 @@ export function PhysioChiroLanding() {
         {/* The idea at the centre: patient stories */}
         <section id="story" aria-labelledby="physio-story" className="border-y-2 border-foreground bg-mint py-14 sm:py-16 lg:py-24">
           <Container>
-            <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <p className="eyebrow mb-6">{c.story.eyebrow}</p>
+            <h2 id="physio-story" className="headline headline-lg max-w-[24ch]">
+              {c.story.header}
+            </h2>
+            <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
-                <p className="eyebrow mb-6">{c.story.eyebrow}</p>
-                <h2 id="physio-story" className="headline headline-lg">
-                  {c.story.header}
-                </h2>
-                <p className="lede mt-5">{c.story.body}</p>
+                <p className="lede">{c.story.body}</p>
                 <ol className="mt-8 space-y-3 text-[16px] font-medium">
                   {c.story.how.map((h) => (
                     <li key={h} className="flex gap-3">
@@ -262,7 +265,8 @@ export function PhysioChiroLanding() {
 
         {/* Numbers and proof */}
         <Section id="proof" tone="lilac" labelledBy="physio-proof">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <SectionHead id="physio-proof" eyebrow={c.proof.eyebrow} header={c.proof.header} intro={c.proof.intro} />
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="eyebrow mb-6">{c.results.eyebrow}</p>
               <ul className="slab slab-grid grid-cols-1">
@@ -277,11 +281,7 @@ export function PhysioChiroLanding() {
               <p className="mt-4 text-[13px] italic text-muted-foreground">{c.results.disclaimer}</p>
             </div>
             <div className="lg:col-span-7">
-              <p className="eyebrow mb-6">{c.proof.eyebrow}</p>
-              <h2 id="physio-proof" className="headline headline-lg">
-                {c.proof.header}
-              </h2>
-              <figure className="slab mt-8 bg-sky p-7 md:p-9">
+              <figure className="slab bg-sky p-7 md:p-9">
                 <blockquote className="text-[19px] leading-snug md:text-[22px]">“{justin.quote}”</blockquote>
                 <figcaption className="mt-7">
                   <Byline person={justin} />
@@ -293,15 +293,17 @@ export function PhysioChiroLanding() {
 
         {/* Closing and booking, on the yellow band */}
         <section id={c.cta.targetId} aria-labelledby="physio-book" className="bg-yellow py-14 sm:py-16 lg:py-24">
-          <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
-              <p className="eyebrow mb-6">{c.closing.eyebrow}</p>
-              <h2 id="physio-book" className="headline headline-lg">
-                {c.closing.header}
-              </h2>
-              <p className="lede mt-5">{c.closing.body}</p>
+          <Container>
+            <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+              <div className="lg:col-span-7">
+                <p className="eyebrow mb-6">{c.closing.eyebrow}</p>
+                <h2 id="physio-book" className="headline headline-lg">
+                  {c.closing.header}
+                </h2>
+              </div>
+              <p className="lede lg:col-span-5">{c.closing.body}</p>
             </div>
-            <div className="lg:col-span-7">
+            <div className="mx-auto mt-12 max-w-3xl">
               <PhysioBookingForm />
             </div>
           </Container>

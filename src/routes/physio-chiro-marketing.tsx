@@ -3,9 +3,9 @@ import { PhysioChiroLanding } from "@/components/echo/PhysioChiroLanding";
 import { tagScripts } from "@/lib/tagScripts";
 
 const URL = "https://echo-27.com/physio-chiro-marketing";
-const TITLE = "Patient Story Marketing for Physio and Chiro Clinics | Echo 27";
+const TITLE = "Patient Stories That Fill Physio and Chiro Clinics | Echo 27";
 const DESCRIPTION =
-  "We run all of your marketing, you run the clinic. Google and Meta ads, social media, and a videographer at your clinic once a month to capture real patient stories. One monthly program for physiotherapy and chiropractic clinics in the GTA.";
+  "Your clinic is full of recovery stories. Every month a videographer films one patient telling theirs, and Echo 27 turns it into your Google and Meta ads and your social, and runs all of it. A monthly program for physiotherapy and chiropractic clinics in the GTA.";
 
 const jsonLd = {
   "@context": "https://schema.org",
