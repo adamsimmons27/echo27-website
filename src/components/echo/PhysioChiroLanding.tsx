@@ -17,6 +17,9 @@ import { track } from "@/lib/tracking";
  * no exclamation marks, no pricing, ranges rather than promises.
  * Photos and videos are ByNic's own work from bynic.ca/industries/physiotherapy-testimonial-videos.
  */
+/** The VSL at the top of the page: an .mp4 path or a YouTube, Loom, or Vimeo embed URL. Empty shows a marked frame. */
+const VSL = { src: "/videos/physio-chiro-vsl.mp4", poster: "/images/physio/vsl-poster.jpg" };
+
 type Story = { id: string; hash: string; poster: string; title: string; who: string; length: string };
 
 const STORIES: Story[] = [
@@ -29,11 +32,22 @@ export const physio = {
   cta: { label: "Book a Call", long: "Book a Strategy Call", targetId: "book", note: "Thirty minutes about your clinic. No pitch deck." },
   hero: {
     eyebrow: "For physiotherapy and chiropractic clinics in the GTA",
-    mark: "Your patients' stories,",
-    headline: "working for your clinic every day of the month.",
+    headline: "We run all of your marketing.",
+    mark: "You run the clinic.",
     subhead:
-      "Every month, one real patient tells their recovery story on camera, at your clinic. We turn it into ads and social that run while you treat. You stop thinking about marketing. The right patients keep finding you.",
-    watch: "A patient story, filmed by ByNic",
+      "Google and Meta ads, social media, and a videographer at your clinic once a month to capture real patient stories. One team, one monthly program, and marketing you never have to think about again.",
+    watch: "Watch this first",
+    reassurance: "The call is for both of us to work out whether this is worth doing.",
+  },
+  offer: {
+    eyebrow: "The offer",
+    header: "One monthly program. Everything your clinic needs to grow.",
+    intro: "You do not hire an ads person, a social person, and a videographer. You get all three, working from the same plan, every month.",
+    parts: [
+      { tone: "bg-sky", title: "Google and Meta ads", body: "We run your ads, every week, built around the conditions you treat and the neighbourhoods you serve. New patient inquiries, tracked to booked appointments." },
+      { tone: "bg-mint", title: "Social media, managed", body: "Planned, posted, and answered for you. Built from what actually happens in your clinic, so it sounds like you, not a template." },
+      { tone: "bg-peach", title: "A videographer, once a month", body: "ByNic comes to your clinic and films a real patient telling their recovery story. That video feeds the ads and the social for the month." },
+    ],
   },
   problem: {
     header: "You did not open a clinic to run a marketing department.",
@@ -64,16 +78,7 @@ export const physio = {
       { src: "/images/physio/natasha-interview-bts.jpg", alt: "Behind the scenes of a patient interview, with the camera set up in front of her", tall: true },
     ],
     credit: "Video production by ByNic, who specialise in natural transformation stories.",
-    moreHeader: "See what one feels like",
-  },
-  program: {
-    eyebrow: "The monthly program",
-    header: "Three things that keep working while you treat.",
-    pillars: [
-      { tone: "bg-sky", title: "Ads that bring in the right patients", body: "Google and Meta, built around the conditions you treat and the neighbourhoods you serve, looked after every week." },
-      { tone: "bg-mint", title: "Social that sounds like your clinic", body: "Planned, posted, and answered for you, built from what actually happens in your rooms." },
-      { tone: "bg-peach", title: "A new patient story every month", body: "Filmed at your clinic, finished in both formats, and fed straight into the ads and social." },
-    ],
+    moreHeader: "What the monthly video looks like",
   },
   results: {
     eyebrow: "What it tends to look like in numbers",
@@ -111,7 +116,6 @@ const WEBHOOK_URL = import.meta.env.VITE_GHL_WEBHOOK_URL as string | undefined;
 
 export function PhysioChiroLanding() {
   const c = physio;
-  const [hero, ...more] = STORIES;
   const justin = writtenBy("Justin Lui");
   return (
     <div className="cmo-page bg-background text-foreground">
@@ -121,8 +125,8 @@ export function PhysioChiroLanding() {
             <img src={logo} alt="" className="h-7 w-auto" />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-bold md:flex" aria-label="Page sections">
+            <a href="#offer" className="underline-offset-4 hover:underline">The offer</a>
             <a href="#story" className="underline-offset-4 hover:underline">Patient stories</a>
-            <a href="#program" className="underline-offset-4 hover:underline">The program</a>
             <a href="#proof" className="underline-offset-4 hover:underline">Results</a>
           </nav>
           <div className="hidden md:block">
@@ -134,28 +138,47 @@ export function PhysioChiroLanding() {
       </header>
 
       <main className="pb-20 md:pb-0">
-        {/* Hero */}
+        {/* Hero: centred promise, the VSL, one button */}
         <section id="top" aria-labelledby="physio-hero" className="bg-background">
-          <Container className="grid items-center gap-12 pt-12 pb-14 sm:pt-16 lg:grid-cols-12 lg:pt-20 lg:pb-20">
-            <div className="lg:col-span-6">
-              <p className="eyebrow cmo-eyebrow">{c.hero.eyebrow}</p>
-              <h1 id="physio-hero" className="headline cmo-h1 mt-6">
-                <span className="hl">{c.hero.mark}</span> {c.hero.headline}
-              </h1>
-              <p className="lede mt-7 max-w-[56ch] text-muted-foreground">{c.hero.subhead}</p>
-              <div className="mt-8 flex flex-col items-start gap-3">
-                <CtaButton location="hero" targetId={c.cta.targetId} className="w-full sm:w-auto sm:px-8 sm:py-4 sm:text-[17px]">
-                  {c.cta.long}
-                </CtaButton>
-                <p className="text-[14px] text-muted-foreground">{c.cta.note}</p>
-              </div>
+          <Container className="pt-14 pb-14 text-center sm:pt-20 sm:pb-16 lg:pt-24">
+            <p className="eyebrow cmo-eyebrow justify-center">{c.hero.eyebrow}</p>
+            <h1 id="physio-hero" className="headline headline-xl mx-auto mt-6 max-w-[18ch]">
+              {c.hero.headline} <span className="hl">{c.hero.mark}</span>
+            </h1>
+            <p className="lede mx-auto mt-7 max-w-[60ch] text-muted-foreground">{c.hero.subhead}</p>
+            <div className="mx-auto mt-10 max-w-[880px]">
+              <p className="eyebrow mb-4 justify-center">{c.hero.watch}</p>
+              <VslSlot />
             </div>
-            <div className="lg:col-span-6">
-              <p className="eyebrow mb-4">{c.hero.watch}</p>
-              <StoryPlayer story={hero} />
+            <div className="mt-10 flex flex-col items-center gap-3">
+              <CtaButton location="hero" targetId={c.cta.targetId} className="w-full sm:w-auto sm:px-8 sm:py-4 sm:text-[17px]">
+                {c.cta.long}
+              </CtaButton>
+              <p className="text-[14px] text-muted-foreground">{c.cta.note}</p>
+              <p className="text-[14px] text-muted-foreground">{c.hero.reassurance}</p>
             </div>
           </Container>
         </section>
+
+        {/* The offer */}
+        <Section id="offer" tone="light" labelledBy="physio-offer" className="pt-0 sm:pt-0 lg:pt-0">
+          <div className="max-w-[60ch]">
+            <p className="eyebrow mb-6">{c.offer.eyebrow}</p>
+            <h2 id="physio-offer" className="headline headline-lg">
+              {c.offer.header}
+            </h2>
+            <p className="lede mt-5 text-muted-foreground">{c.offer.intro}</p>
+          </div>
+          <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
+            {c.offer.parts.map((p) => (
+              <li key={p.title} className={`${p.tone} p-6 md:p-7`}>
+                <span className="block h-2.5 w-2.5 rounded-full bg-teal" aria-hidden="true" />
+                <h3 className="headline headline-md mt-4">{p.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed">{p.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
         {/* The owner's month today */}
         <Section id="today" tone="dark" labelledBy="physio-today">
@@ -229,32 +252,13 @@ export function PhysioChiroLanding() {
               </div>
             </div>
             <h3 className="headline headline-md mt-14">{c.story.moreHeader}</h3>
-            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:gap-8">
-              {more.map((s) => (
+            <div className="mt-6 grid gap-6 md:grid-cols-3 lg:gap-8">
+              {STORIES.map((s) => (
                 <StoryPlayer key={s.id} story={s} />
               ))}
             </div>
           </Container>
         </section>
-
-        {/* Program, briefly */}
-        <Section id="program" tone="light" labelledBy="physio-program">
-          <div className="max-w-[60ch]">
-            <p className="eyebrow mb-6">{c.program.eyebrow}</p>
-            <h2 id="physio-program" className="headline headline-lg">
-              {c.program.header}
-            </h2>
-          </div>
-          <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
-            {c.program.pillars.map((p) => (
-              <li key={p.title} className={`${p.tone} p-6 md:p-7`}>
-                <span className="block h-2.5 w-2.5 rounded-full bg-teal" aria-hidden="true" />
-                <h3 className="headline headline-md mt-4">{p.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed">{p.body}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
 
         {/* Numbers and proof */}
         <Section id="proof" tone="lilac" labelledBy="physio-proof">
@@ -316,13 +320,37 @@ export function PhysioChiroLanding() {
   );
 }
 
+/** The VSL: an embed or an mp4 when VSL.src is set, otherwise a marked frame. */
+function VslSlot() {
+  const isEmbed = /youtube\.com|youtu\.be|loom\.com|vimeo\.com/.test(VSL.src);
+  return (
+    <div className="slab overflow-hidden bg-foreground">
+      <div className="relative aspect-video w-full">
+        {VSL.src && isEmbed ? (
+          <iframe src={VSL.src} title="How the monthly program works for your clinic" className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+        ) : VSL.src ? (
+          <video src={VSL.src} poster={VSL.poster || undefined} controls playsInline className="absolute inset-0 h-full w-full" />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 border-2 border-dashed border-white/30 p-6 text-center text-white">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center border-2 border-white">
+              <Play className="ml-1 h-6 w-6 fill-current" aria-hidden="true" />
+            </span>
+            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-white/80">[Video goes here]</p>
+            <p className="hidden max-w-[40ch] text-[14px] text-white/80 sm:block">Set VSL.src in PhysioChiroLanding.tsx to an .mp4 path or a YouTube, Loom, or Vimeo embed URL.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** A patient story in a slab: the poster until it is pressed, then the Vimeo player. Nothing loads from Vimeo before that. */
 function StoryPlayer({ story }: { story: Story }) {
   const [playing, setPlaying] = useState(false);
   const src = `https://player.vimeo.com/video/${story.id}?h=${story.hash}&autoplay=1&title=0&byline=0&portrait=0&color=1F8F85`;
   return (
-    <figure className="slab bg-surface">
-      <div className="relative aspect-video bg-foreground">
+    <figure className="slab flex h-full flex-col bg-surface">
+      <div className="relative aspect-video shrink-0 bg-foreground">
         {playing ? (
           <iframe src={src} title={story.title} className="absolute inset-0 h-full w-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
         ) : (
@@ -342,7 +370,7 @@ function StoryPlayer({ story }: { story: Story }) {
           </button>
         )}
       </div>
-      <figcaption className="flex items-end justify-between gap-4 border-t-2 border-foreground bg-butter px-5 py-4">
+      <figcaption className="flex flex-1 items-end justify-between gap-4 border-t-2 border-foreground bg-butter px-5 py-4">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.1em]">{story.who}</p>
           <p className="mt-1 text-base font-bold leading-tight">{story.title}</p>
