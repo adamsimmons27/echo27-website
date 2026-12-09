@@ -32,10 +32,10 @@ export const physio = {
   cta: { label: "Book a Call", long: "Book a Strategy Call", targetId: "book", note: "Thirty minutes about your clinic and the stories in it. No pitch deck." },
   hero: {
     eyebrow: "For physiotherapy and chiropractic clinics in the GTA",
-    headline: "Your clinic is full of stories.",
-    mark: "We tell them.",
+    headline: "Turn the recoveries in your clinic into",
+    mark: "new patients, every month.",
     subhead:
-      "Every month a videographer comes to your clinic and films one patient telling the story of their recovery. We turn that story into your ads and your social, and we run all of it. You treat patients. Your best stories bring in the next ones.",
+      "Every month a videographer films one of your patients telling the story of their recovery. We turn that story into your ads and your social, and we run all of it. People in pain see someone like them get better in your rooms, and they book.",
     watch: "Watch this first",
     reassurance: "The call is for both of us to work out whether this is worth doing.",
   },
@@ -157,8 +157,9 @@ export function PhysioChiroLanding() {
         <section id="top" aria-labelledby="physio-hero" className="bg-background">
           <Container className="pt-14 pb-14 text-center sm:pt-20 sm:pb-16 lg:pt-24">
             <p className="eyebrow cmo-eyebrow justify-center">{c.hero.eyebrow}</p>
-            <h1 id="physio-hero" className="headline headline-xl mx-auto mt-6 max-w-[18ch]">
-              {c.hero.headline} <span className="hl">{c.hero.mark}</span>
+            <h1 id="physio-hero" className="headline headline-xl mx-auto mt-6 max-w-[22ch]">
+              {c.hero.headline}
+              <br className="hidden md:block" /> <span className="hl md:whitespace-nowrap">{c.hero.mark}</span>
             </h1>
             <p className="lede mx-auto mt-7 max-w-[60ch] text-muted-foreground">{c.hero.subhead}</p>
             <div className="mx-auto mt-10 max-w-[880px]">
