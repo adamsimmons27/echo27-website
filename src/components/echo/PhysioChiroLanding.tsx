@@ -12,7 +12,7 @@ import { track } from "@/lib/tracking";
 
 /**
  * Monthly marketing program for physiotherapy and chiropractic clinics, at /physio-chiro-marketing.
- * Google and Meta ads, social media, and a patient story filmed at the clinic every month (production by ByNic).
+ * Google and Meta ads, social media, and a monthly shoot at the clinic capturing its stories (production by ByNic).
  * The page sells the idea and how the owner's month feels, not the mechanics. Copy rules: no em dashes,
  * no exclamation marks, no pricing, ranges rather than promises.
  * Photos and videos are ByNic's own work from bynic.ca/industries/physiotherapy-testimonial-videos.
@@ -35,18 +35,18 @@ export const physio = {
     headline: "Turn the recoveries in your clinic into",
     mark: "new patients, every month.",
     subhead:
-      "Every month a videographer films one of your patients telling the story of their recovery. We turn that story into your ads and your social, and we run all of it. People in pain see someone like them get better in your rooms, and they book.",
+      "Every month a videographer comes to your clinic and films what is worth telling: a patient's recovery, your team at work, a day in your rooms. We turn it into your ads and your social, and we run all of it. People in pain see what getting better with you looks like, and they book.",
     watch: "Watch this first",
     reassurance: "The call is for both of us to work out whether this is worth doing.",
   },
   offer: {
     eyebrow: "The offer",
-    header: "All of your marketing, built around one true story a month.",
-    intro: "Most clinic marketing starts with a list of treatments. Ours starts with a person who got better in your rooms. The story comes first. The ads and the social carry it.",
+    header: "All of your marketing, built around real stories from your clinic.",
+    intro: "Most clinic marketing starts with a list of treatments. Ours starts with what actually happens in your rooms: the people who got better, the team that got them there. The stories come first. The ads and the social carry them.",
     parts: [
-      { tone: "bg-peach", title: "The story", body: "A videographer at your clinic once a month, filming a real patient and a real session. Ten minutes in their own words becomes the piece everything else is built on." },
-      { tone: "bg-sky", title: "The reach", body: "Google and Meta ads, run every week, that put that story in front of the people in your area who are living the same problem right now." },
-      { tone: "bg-mint", title: "The presence", body: "Social media planned, posted, and answered for you, so the month's story keeps showing up long after the shoot." },
+      { tone: "bg-peach", title: "The stories", body: "A videographer at your clinic once a month. A patient's recovery, a practitioner explaining what they do, the clinic on an ordinary Tuesday. Whatever is worth telling becomes the piece everything else is built on." },
+      { tone: "bg-sky", title: "The reach", body: "Google and Meta ads, run every week, that put those stories in front of the people in your area who are living the same problem right now." },
+      { tone: "bg-mint", title: "The presence", body: "Social media planned, posted, and answered for you, so the month's stories keep showing up long after the shoot." },
     ],
   },
   problem: {
@@ -60,26 +60,26 @@ export const physio = {
   },
   after: {
     eyebrow: "What changes",
-    header: "Picture your clinic three months from now, with three stories told.",
-    intro: "Three patients have told their stories. Three months of ads and posts have carried them. Here is what is different.",
+    header: "Picture your clinic three months from now, with its stories out in the world.",
+    intro: "Three shoots done. Three months of ads and posts carrying what happens in your rooms. Here is what is different.",
     cards: [
       { tone: "bg-sky", title: "New patients arrive already trusting you.", body: "They watched someone with their exact problem get better in your rooms, told by that person. The first appointment starts with confidence, not convincing." },
-      { tone: "bg-mint", title: "Your clinic has a voice.", body: "Not a template and not a treatment list. Real people, your real team, your actual space, and a new chapter every month." },
-      { tone: "bg-peach", title: "Marketing stops living in your head.", body: "A story gets told whether you think about it or not. You look at one short report and get back to your patients." },
+      { tone: "bg-mint", title: "Your clinic has a voice.", body: "Not a template and not a treatment list. Real patients, your real team, your actual space, and new chapters every month." },
+      { tone: "bg-peach", title: "Marketing stops living in your head.", body: "The stories get told whether you think about it or not. You look at one short report and get back to your patients." },
     ],
     photo: { src: "/images/physio/alex-coaching-natasha.jpg", alt: "A practitioner coaching a client through a movement during a filmed session" },
   },
   story: {
     eyebrow: "Why stories",
     header: "Nobody books because of a treatment list. They book because of someone like them.",
-    body: "Kind words about your clinic are nice. A stranger in pain needs to hear someone say: I was where you are, here is what happened, and here is where I am now. A story like that does what no ad copy and no star rating can. It lets a person see themselves getting better, before they ever call.",
-    how: ["Where they started: the pain, the fear, the things they had stopped doing.", "What it was actually like to be treated by you, in your rooms, with your team.", "Where they are now, said in their own words, on camera, with nothing scripted."],
+    body: "Kind words about your clinic are nice. A stranger in pain needs to hear someone say: I was where you are, here is what happened, and here is where I am now. A story like that does what no ad copy and no star rating can. It lets a person see themselves getting better, before they ever call. Patient recoveries are the strongest version, and there are others: your team explaining how they work, what a first visit is like, the clinic on a normal day.",
+    how: ["Where someone started: the pain, the fear, the things they had stopped doing.", "What it is actually like to be treated by you, in your rooms, with your team.", "Where they are now, said in their own words, on camera, with nothing scripted."],
     photos: [
       { src: "/images/physio/anthony-session-floor.jpg", alt: "A practitioner guiding a client through a shoulder exercise during a filmed session", tall: false },
       { src: "/images/physio/natasha-interview-bts.jpg", alt: "Behind the scenes of a patient interview, with the camera set up in front of her", tall: true },
     ],
     credit: "Filmed by ByNic, who specialise in natural transformation stories. No scripts, no actors, small crew.",
-    moreHeader: "Three stories, told the way we tell them",
+    moreHeader: "Stories told the way we tell them",
   },
   results: {
     eyebrow: "What it tends to look like in numbers",

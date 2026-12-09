@@ -5,7 +5,7 @@ import { tagScripts } from "@/lib/tagScripts";
 const URL = "https://echo-27.com/physio-chiro-marketing";
 const TITLE = "Turn Patient Recovery Stories Into New Patients | Echo 27";
 const DESCRIPTION =
-  "Your clinic is full of recovery stories. Every month a videographer films one patient telling theirs, and Echo 27 turns it into your Google and Meta ads and your social, and runs all of it. A monthly program for physiotherapy and chiropractic clinics in the GTA.";
+  "Every month a videographer films the real stories in your clinic, from patient recoveries to your team at work, and Echo 27 turns them into your Google and Meta ads and your social, and runs all of it. A monthly program for physiotherapy and chiropractic clinics in the GTA.";
 
 const jsonLd = {
   "@context": "https://schema.org",
