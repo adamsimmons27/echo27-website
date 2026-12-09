@@ -116,17 +116,15 @@ export const physio = {
 
 const WEBHOOK_URL = import.meta.env.VITE_GHL_WEBHOOK_URL as string | undefined;
 
-/** Section header across the full width: eyebrow and headline on the left, the intro beside it on the right. */
+/** Section header, centred like the hero: eyebrow, headline, and intro stacked in the middle. */
 function SectionHead({ id, eyebrow, header, intro, dark = false }: { id: string; eyebrow?: string; header: string; intro?: string; dark?: boolean }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
-      <div className="lg:col-span-7">
-        {eyebrow && <p className={`${dark ? "eyebrow-dark" : "eyebrow"} mb-6`}>{eyebrow}</p>}
-        <h2 id={id} className="headline headline-lg">
-          {header}
-        </h2>
-      </div>
-      {intro && <p className={`lede lg:col-span-5 ${dark ? "text-white" : "text-muted-foreground"}`}>{intro}</p>}
+    <div className="mx-auto max-w-3xl text-center">
+      {eyebrow && <p className={`${dark ? "eyebrow-dark" : "eyebrow"} mb-6 justify-center`}>{eyebrow}</p>}
+      <h2 id={id} className="headline headline-lg">
+        {header}
+      </h2>
+      {intro && <p className={`lede mx-auto mt-5 max-w-[60ch] ${dark ? "text-white" : "text-muted-foreground"}`}>{intro}</p>}
     </div>
   );
 }
@@ -228,11 +226,8 @@ export function PhysioChiroLanding() {
         {/* The idea at the centre: patient stories */}
         <section id="story" aria-labelledby="physio-story" className="border-y-2 border-foreground bg-mint py-14 sm:py-16 lg:py-24">
           <Container>
-            <p className="eyebrow mb-6">{c.story.eyebrow}</p>
-            <h2 id="physio-story" className="headline headline-lg max-w-[24ch]">
-              {c.story.header}
-            </h2>
-            <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <SectionHead id="physio-story" eyebrow={c.story.eyebrow} header={c.story.header} />
+            <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
                 <p className="lede">{c.story.body}</p>
                 <ol className="mt-8 space-y-3 text-[16px] font-medium">
@@ -254,7 +249,7 @@ export function PhysioChiroLanding() {
                 </figure>
               </div>
             </div>
-            <h3 className="headline headline-md mt-14">{c.story.moreHeader}</h3>
+            <h3 className="headline headline-md mt-14 text-center">{c.story.moreHeader}</h3>
             <div className="mt-6 grid gap-6 md:grid-cols-3 lg:gap-8">
               {STORIES.map((s) => (
                 <StoryPlayer key={s.id} story={s} />
@@ -294,14 +289,12 @@ export function PhysioChiroLanding() {
         {/* Closing and booking, on the yellow band */}
         <section id={c.cta.targetId} aria-labelledby="physio-book" className="bg-yellow py-14 sm:py-16 lg:py-24">
           <Container>
-            <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
-              <div className="lg:col-span-7">
-                <p className="eyebrow mb-6">{c.closing.eyebrow}</p>
-                <h2 id="physio-book" className="headline headline-lg">
-                  {c.closing.header}
-                </h2>
-              </div>
-              <p className="lede lg:col-span-5">{c.closing.body}</p>
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="eyebrow mb-6 justify-center">{c.closing.eyebrow}</p>
+              <h2 id="physio-book" className="headline headline-lg">
+                {c.closing.header}
+              </h2>
+              <p className="lede mx-auto mt-5 max-w-[60ch]">{c.closing.body}</p>
             </div>
             <div className="mx-auto mt-12 max-w-3xl">
               <PhysioBookingForm />
