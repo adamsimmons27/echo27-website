@@ -21,6 +21,7 @@ import { Route as FreeAuditRouteImport } from './routes/free-audit'
 import { Route as GoogleAdsManagementRouteImport } from './routes/google-ads-management'
 import { Route as GrowthCalculatorRouteImport } from './routes/growth-calculator'
 import { Route as GrowthCeilingRouteImport } from './routes/growth-ceiling'
+import { Route as GtaBusinessMarketingRouteImport } from './routes/gta-business-marketing'
 import { Route as GtaSmallBusinessRouteImport } from './routes/gta-small-business'
 import { Route as HvacRouteImport } from './routes/hvac'
 import { Route as HvacMarketingRouteImport } from './routes/hvac-marketing'
@@ -98,6 +99,11 @@ const GrowthCalculatorRoute = GrowthCalculatorRouteImport.update({
 const GrowthCeilingRoute = GrowthCeilingRouteImport.update({
   id: '/growth-ceiling',
   path: '/growth-ceiling',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GtaBusinessMarketingRoute = GtaBusinessMarketingRouteImport.update({
+  id: '/gta-business-marketing',
+  path: '/gta-business-marketing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GtaSmallBusinessRoute = GtaSmallBusinessRouteImport.update({
@@ -206,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/google-ads-management': typeof GoogleAdsManagementRoute
   '/growth-calculator': typeof GrowthCalculatorRoute
   '/growth-ceiling': typeof GrowthCeilingRoute
+  '/gta-business-marketing': typeof GtaBusinessMarketingRoute
   '/gta-small-business': typeof GtaSmallBusinessRoute
   '/hvac': typeof HvacRoute
   '/hvac-marketing': typeof HvacMarketingRoute
@@ -238,6 +245,7 @@ export interface FileRoutesByTo {
   '/google-ads-management': typeof GoogleAdsManagementRoute
   '/growth-calculator': typeof GrowthCalculatorRoute
   '/growth-ceiling': typeof GrowthCeilingRoute
+  '/gta-business-marketing': typeof GtaBusinessMarketingRoute
   '/gta-small-business': typeof GtaSmallBusinessRoute
   '/hvac': typeof HvacRoute
   '/hvac-marketing': typeof HvacMarketingRoute
@@ -271,6 +279,7 @@ export interface FileRoutesById {
   '/google-ads-management': typeof GoogleAdsManagementRoute
   '/growth-calculator': typeof GrowthCalculatorRoute
   '/growth-ceiling': typeof GrowthCeilingRoute
+  '/gta-business-marketing': typeof GtaBusinessMarketingRoute
   '/gta-small-business': typeof GtaSmallBusinessRoute
   '/hvac': typeof HvacRoute
   '/hvac-marketing': typeof HvacMarketingRoute
@@ -305,6 +314,7 @@ export interface FileRouteTypes {
     | '/google-ads-management'
     | '/growth-calculator'
     | '/growth-ceiling'
+    | '/gta-business-marketing'
     | '/gta-small-business'
     | '/hvac'
     | '/hvac-marketing'
@@ -337,6 +347,7 @@ export interface FileRouteTypes {
     | '/google-ads-management'
     | '/growth-calculator'
     | '/growth-ceiling'
+    | '/gta-business-marketing'
     | '/gta-small-business'
     | '/hvac'
     | '/hvac-marketing'
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '/google-ads-management'
     | '/growth-calculator'
     | '/growth-ceiling'
+    | '/gta-business-marketing'
     | '/gta-small-business'
     | '/hvac'
     | '/hvac-marketing'
@@ -402,6 +414,7 @@ export interface RootRouteChildren {
   GoogleAdsManagementRoute: typeof GoogleAdsManagementRoute
   GrowthCalculatorRoute: typeof GrowthCalculatorRoute
   GrowthCeilingRoute: typeof GrowthCeilingRoute
+  GtaBusinessMarketingRoute: typeof GtaBusinessMarketingRoute
   GtaSmallBusinessRoute: typeof GtaSmallBusinessRoute
   HvacRoute: typeof HvacRoute
   HvacMarketingRoute: typeof HvacMarketingRoute
@@ -506,6 +519,13 @@ declare module '@tanstack/react-router' {
       path: '/growth-ceiling'
       fullPath: '/growth-ceiling'
       preLoaderRoute: typeof GrowthCeilingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gta-business-marketing': {
+      id: '/gta-business-marketing'
+      path: '/gta-business-marketing'
+      fullPath: '/gta-business-marketing'
+      preLoaderRoute: typeof GtaBusinessMarketingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gta-small-business': {
@@ -650,6 +670,7 @@ const rootRouteChildren: RootRouteChildren = {
   GoogleAdsManagementRoute: GoogleAdsManagementRoute,
   GrowthCalculatorRoute: GrowthCalculatorRoute,
   GrowthCeilingRoute: GrowthCeilingRoute,
+  GtaBusinessMarketingRoute: GtaBusinessMarketingRoute,
   GtaSmallBusinessRoute: GtaSmallBusinessRoute,
   HvacRoute: HvacRoute,
   HvacMarketingRoute: HvacMarketingRoute,
