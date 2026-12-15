@@ -6,7 +6,7 @@ import { Section } from "@/components/cmo/Section";
 import { CtaButton } from "@/components/cmo/CtaButton";
 import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
-import { Byline, writtenBy } from "@/components/echo/Testimonials";
+import { Byline, VideoTestimonials, videoBy, writtenBy } from "@/components/echo/Testimonials";
 import { getAttribution } from "@/lib/attribution";
 import { track } from "@/lib/tracking";
 
@@ -31,7 +31,7 @@ export type StoryContent = {
   after: { eyebrow: string; header: string; intro: string; cards: { tone: Tone; title: string; body: string }[]; photo: { src: string; alt: string } };
   story: { eyebrow: string; header: string; body: string; how: string[]; photos: { src: string; alt: string; tall: boolean }[]; credit: string; moreHeader: string };
   results: { eyebrow: string; stats: { value: string; label: string; body: string }[]; disclaimer: string };
-  proof: { eyebrow: string; header: string; intro: string; person: string };
+  proof: { eyebrow: string; header: string; intro: string; person: string; videos?: { eyebrow: string; people: string[] } };
   closing: { eyebrow: string; header: string; body: string };
   form: {
     name: string;
@@ -184,7 +184,7 @@ export function StoryLanding({ content }: { content: StoryContent }) {
               </div>
             </div>
             <h3 className="headline headline-md mt-14 text-center">{c.story.moreHeader}</h3>
-            <div className="mt-6 grid gap-6 md:grid-cols-3 lg:gap-8">
+            <div className={`mt-6 grid gap-6 lg:gap-8 ${c.stories.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
               {c.stories.map((s) => (
                 <StoryPlayer key={s.id} story={s} />
               ))}
@@ -195,6 +195,12 @@ export function StoryLanding({ content }: { content: StoryContent }) {
         {/* Numbers and proof */}
         <Section id="proof" tone="lilac" labelledBy={`${c.id}-proof`}>
           <SectionHead id={`${c.id}-proof`} eyebrow={c.proof.eyebrow} header={c.proof.header} intro={c.proof.intro} />
+          {c.proof.videos && (
+            <div className="mt-12">
+              <p className="eyebrow mb-6">{c.proof.videos.eyebrow}</p>
+              <VideoTestimonials items={c.proof.videos.people.map(videoBy)} columns={2} showResult={false} className="lg:grid-cols-4" />
+            </div>
+          )}
           <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="eyebrow mb-6">{c.results.eyebrow}</p>

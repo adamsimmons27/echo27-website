@@ -6,9 +6,10 @@ import { StoryLanding, type Story, type StoryContent } from "@/components/echo/S
  * Photos and videos are ByNic's own work from bynic.ca (WAZA Home Comfort, Exquisite Renovations, Smith and Stevenson).
  */
 const STORIES: Story[] = [
-  { id: "1211788457", hash: "7b70f36fbe", poster: "/images/gta-story/story-waza-operates.jpg", title: "How WAZA runs an installation, start to finish", who: "WAZA Home Comfort, HVAC", length: "1:51" },
-  { id: "1182663356", hash: "83cffab88e", poster: "/images/gta-story/story-exquisite.jpg", title: "A finished renovation, walked through room by room", who: "Exquisite Renovations", length: "0:41" },
-  { id: "1182671033", hash: "44813d9652", poster: "/images/gta-story/story-smith.jpg", title: "How Smith and Stevenson made better use of their CRM", who: "Smith and Stevenson", length: "3:16" },
+  { id: "1211788457", hash: "7b70f36fbe", poster: "/images/gta-story/story-waza-operates.jpg", title: "How WAZA runs an installation", who: "WAZA Home Comfort", length: "1:51" },
+  { id: "1233414326", hash: "926e8b1229", poster: "/images/gta-story/story-reno.jpg", title: "A homeowner on their renovation", who: "Renovation client", length: "2:38" },
+  { id: "1182663356", hash: "83cffab88e", poster: "/images/gta-story/story-exquisite.jpg", title: "A finished kitchen, room by room", who: "Exquisite Renovations", length: "0:41" },
+  { id: "1182671033", hash: "44813d9652", poster: "/images/gta-story/story-smith.jpg", title: "Smith and Stevenson on their CRM", who: "Smith and Stevenson", length: "3:16" },
 ];
 
 export const gta: StoryContent = {
@@ -24,8 +25,8 @@ export const gta: StoryContent = {
   cta: { label: "Book a Call", long: "Book a Strategy Call", targetId: "book", note: "Thirty minutes about your business and the stories in it. No pitch deck." },
   hero: {
     eyebrow: "For businesses in the GTA",
-    headline: "Your business is full of stories.",
-    mark: "We turn them into customers.",
+    headline: "Turn the stories in your business into",
+    mark: "new customers, every month.",
     subhead:
       "The customer who finally got the thing fixed. The crew that showed up at seven and left the place cleaner than they found it. The owner who started it all in a garage. Every month a videographer comes to your business and films one of those stories. We turn it into your ads and your social, and we run all of it. Strangers watch a story about someone like them, and they call.",
     watch: "Watch this first",
@@ -70,7 +71,7 @@ export const gta: StoryContent = {
       { src: "/images/gta-story/waza-van-arrival.jpg", alt: "A branded HVAC van arriving at a customer's home, filmed for a company story", tall: false },
       { src: "/images/gta-story/production-setup.jpg", alt: "Two cameras and a light set up for an interview on a workshop floor", tall: true },
     ],
-    credit: "Filmed by ByNic, who specialise in natural stories from real businesses. No scripts, no actors, small crew. Three of theirs below.",
+    credit: "Filmed by ByNic, who specialise in natural stories from real businesses. No scripts, no actors, small crew. Four of theirs below.",
     moreHeader: "Stories told the way we tell them",
   },
   results: {
@@ -83,9 +84,10 @@ export const gta: StoryContent = {
   },
   proof: {
     person: "Lou Jimenez",
+    videos: { eyebrow: "Clients in their own words", people: ["Marc Lafleur", "Molly Kauffman", "Marc Steiniger", "Thibaut Bannelier"] },
     eyebrow: "Proof",
-    header: "What it looks like for a business that already works with us.",
-    intro: "The ranges we plan around, and a GTA business owner in his own words.",
+    header: "What it looks like for businesses that already work with us.",
+    intro: "Four owners on camera, the ranges we plan around, and a GTA business owner in writing.",
   },
   closing: {
     eyebrow: "Book a call",
