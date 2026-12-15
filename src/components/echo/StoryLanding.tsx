@@ -197,8 +197,8 @@ export function StoryLanding({ content }: { content: StoryContent }) {
           <SectionHead id={`${c.id}-proof`} eyebrow={c.proof.eyebrow} header={c.proof.header} intro={c.proof.intro} />
           {c.proof.videos && (
             <div className="mt-12">
-              <p className="eyebrow mb-6">{c.proof.videos.eyebrow}</p>
-              <VideoTestimonials items={c.proof.videos.people.map(videoBy)} columns={2} showResult={false} className="lg:grid-cols-4" />
+              <p className="eyebrow mb-6 justify-center">{c.proof.videos.eyebrow}</p>
+              <VideoTestimonials items={c.proof.videos.people.map(videoBy)} columns={2} showResult={false} className="mx-auto max-w-4xl" />
             </div>
           )}
           <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
