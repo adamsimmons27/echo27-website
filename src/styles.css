@@ -273,7 +273,7 @@
 }
 
 @layer utilities {
-  /* Section label: flat uppercase text with a solid square marker. No pills. */
+  /* Section label: flat uppercase text. No marker, no pills. */
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -284,14 +284,6 @@
     text-transform: uppercase;
     color: var(--foreground);
   }
-  .eyebrow::before {
-    content: "";
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--teal);
-  }
   .eyebrow-dark {
     display: inline-flex;
     align-items: center;
@@ -301,14 +293,6 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #ffffff;
-  }
-  .eyebrow-dark::before {
-    content: "";
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--teal);
   }
   .label-eyebrow {
     display: inline-flex;
@@ -675,9 +659,7 @@
 /* Fractional CMO page only. Unlayered so they win over the utilities they adjust. */
 .cmo-page .cmo-h1 { font-size: clamp(2.125rem, 1.3rem + 2.9vw, 3.3rem); line-height: 1.03; }
 .cmo-page .cmo-h1 > span + span { margin-top: 0.08em; }
-/* A long eyebrow wraps: keep the dot on the first line. */
 .cmo-page .cmo-eyebrow { align-items: flex-start; line-height: 1.5; }
-.cmo-page .cmo-eyebrow::before { flex-shrink: 0; margin-top: 0.3em; }
 .cmo-page .cmo-hl-white { background-color: var(--surface); }
 /* Two coloured bands in a row share one ink rule, not two. */
 .cmo-page section.border-y-2 + section.border-y-2 { border-top-width: 0; }
