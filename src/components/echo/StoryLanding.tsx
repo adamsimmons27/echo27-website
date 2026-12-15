@@ -27,10 +27,10 @@ export type StoryContent = {
   stories: Story[];
   hero: { eyebrow: string; headline: string; mark: string; subhead: string; watch: string; reassurance: string };
   offer: { eyebrow: string; header: string; intro: string; parts: { tone: Tone; title: string; body: string }[] };
-  problem: { header: string; intro: string; feelings: { title: string; body: string }[] };
-  after: { eyebrow: string; header: string; intro: string; cards: { tone: Tone; title: string; body: string }[]; photo: { src: string; alt: string } };
-  story: { eyebrow: string; header: string; body: string; how: string[]; photos: { src: string; alt: string; tall: boolean }[]; credit: string; moreHeader: string };
-  results: { eyebrow: string; stats: { value: string; label: string; body: string }[]; disclaimer: string };
+  problem?: { header: string; intro: string; feelings: { title: string; body: string }[] };
+  after?: { eyebrow: string; header: string; intro: string; cards: { tone: Tone; title: string; body: string }[]; photo: { src: string; alt: string } };
+  story: { eyebrow: string; header: string; intro?: string; detail?: { body: string; how: string[]; photos: { src: string; alt: string; tall: boolean }[]; credit: string }; moreHeader?: string };
+  results?: { eyebrow: string; stats: { value: string; label: string; body: string }[]; disclaimer: string };
   proof: { eyebrow: string; header: string; intro: string; person: string; videos?: { eyebrow: string; people: string[] } };
   closing: { eyebrow: string; header: string; body: string };
   form: {
@@ -115,8 +115,7 @@ export function StoryLanding({ content }: { content: StoryContent }) {
           <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
             {c.offer.parts.map((p) => (
               <li key={p.title} className={`${p.tone} p-6 md:p-7`}>
-                <span className="block h-2.5 w-2.5 rounded-full bg-teal" aria-hidden="true" />
-                <h3 className="headline headline-md mt-4">{p.title}</h3>
+                <h3 className="headline headline-md">{p.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed">{p.body}</p>
               </li>
             ))}
@@ -124,20 +123,22 @@ export function StoryLanding({ content }: { content: StoryContent }) {
         </Section>
 
         {/* The owner's month today */}
+        {c.problem && (
         <Section id="today" tone="dark" labelledBy={`${c.id}-today`}>
           <SectionHead id={`${c.id}-today`} header={c.problem.header} intro={c.problem.intro} dark />
           <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
             {c.problem.feelings.map((k) => (
               <li key={k.title} className="bg-surface p-6 text-foreground md:p-7">
-                <span className="block h-2.5 w-2.5 rounded-full bg-teal" aria-hidden="true" />
-                <h3 className="headline headline-md mt-4">{k.title}</h3>
+                <h3 className="headline headline-md">{k.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{k.body}</p>
               </li>
             ))}
           </ul>
         </Section>
+        )}
 
         {/* What changes */}
+        {c.after && (
         <Section id="after" tone="light" labelledBy={`${c.id}-after`}>
           <SectionHead id={`${c.id}-after`} eyebrow={c.after.eyebrow} header={c.after.header} intro={c.after.intro} />
           <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -156,35 +157,38 @@ export function StoryLanding({ content }: { content: StoryContent }) {
             </figure>
           </div>
         </Section>
+        )}
 
         {/* The idea at the centre: patient stories */}
         <section id="story" aria-labelledby={`${c.id}-story`} className="border-y-2 border-foreground bg-mint py-14 sm:py-16 lg:py-24">
           <Container>
-            <SectionHead id={`${c.id}-story`} eyebrow={c.story.eyebrow} header={c.story.header} />
+            <SectionHead id={`${c.id}-story`} eyebrow={c.story.eyebrow} header={c.story.header} intro={c.story.intro} />
+            {c.story.detail && (
             <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-6">
-                <p className="lede">{c.story.body}</p>
+                <p className="lede">{c.story.detail.body}</p>
                 <ol className="mt-8 space-y-3 text-[16px] font-medium">
-                  {c.story.how.map((h) => (
+                  {c.story.detail.how.map((h) => (
                     <li key={h} className="flex gap-3">
                       <Check className="mt-0.5 h-5 w-5 shrink-0 text-teal-deep" strokeWidth={2.5} aria-hidden="true" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-8 text-[14px] text-muted-foreground">{c.story.credit}</p>
+                <p className="mt-8 text-[14px] text-muted-foreground">{c.story.detail.credit}</p>
               </div>
               <div className="grid grid-cols-5 gap-5 self-start lg:col-span-6">
                 <figure className="slab col-span-3 self-end">
-                  <img src={c.story.photos[0].src} alt={c.story.photos[0].alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img src={c.story.detail.photos[0].src} alt={c.story.detail.photos[0].alt} loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </figure>
                 <figure className="slab col-span-2">
-                  <img src={c.story.photos[1].src} alt={c.story.photos[1].alt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                  <img src={c.story.detail.photos[1].src} alt={c.story.detail.photos[1].alt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                 </figure>
               </div>
             </div>
-            <h3 className="headline headline-md mt-14 text-center">{c.story.moreHeader}</h3>
-            <div className={`mt-6 grid gap-6 lg:gap-8 ${c.stories.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+            )}
+            {c.story.moreHeader && <h3 className="headline headline-md mt-14 text-center">{c.story.moreHeader}</h3>}
+            <div className={`${c.story.moreHeader ? "mt-6" : "mt-12"} grid gap-6 lg:gap-8 ${c.stories.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
               {c.stories.map((s) => (
                 <StoryPlayer key={s.id} story={s} />
               ))}
@@ -201,7 +205,8 @@ export function StoryLanding({ content }: { content: StoryContent }) {
               <VideoTestimonials items={c.proof.videos.people.map(videoBy)} columns={2} showResult={false} className="mx-auto max-w-4xl" />
             </div>
           )}
-          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className={`mt-12 grid gap-10 lg:gap-12 ${c.results ? "lg:grid-cols-12" : ""}`}>
+            {c.results && (
             <div className="lg:col-span-5">
               <p className="eyebrow mb-6">{c.results.eyebrow}</p>
               <ul className="slab slab-grid grid-cols-1">
@@ -215,7 +220,8 @@ export function StoryLanding({ content }: { content: StoryContent }) {
               </ul>
               <p className="mt-4 text-[13px] italic text-muted-foreground">{c.results.disclaimer}</p>
             </div>
-            <div className="lg:col-span-7">
+            )}
+            <div className={c.results ? "lg:col-span-7" : "mx-auto w-full max-w-4xl"}>
               <figure className="slab bg-sky p-7 md:p-9">
                 <blockquote className="text-[19px] leading-snug md:text-[22px]">“{person.quote}”</blockquote>
                 <figcaption className="mt-7">

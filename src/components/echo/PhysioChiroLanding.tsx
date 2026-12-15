@@ -63,13 +63,15 @@ export const physio: StoryContent = {
   story: {
     eyebrow: "Why stories",
     header: "Nobody books because of a treatment list. They book because of someone like them.",
-    body: "Kind words about your clinic are nice. A stranger in pain needs to hear someone say: I was where you are, here is what happened, and here is where I am now. A story like that does what no ad copy and no star rating can. It lets a person see themselves getting better, before they ever call. Patient recoveries are the strongest version, and there are others: your team explaining how they work, what a first visit is like, the clinic on a normal day.",
-    how: ["Where someone started: the pain, the fear, the things they had stopped doing.", "What it is actually like to be treated by you, in your rooms, with your team.", "Where they are now, said in their own words, on camera, with nothing scripted."],
-    photos: [
-      { src: "/images/physio/anthony-session-floor.jpg", alt: "A practitioner guiding a client through a shoulder exercise during a filmed session", tall: false },
-      { src: "/images/physio/natasha-interview-bts.jpg", alt: "Behind the scenes of a patient interview, with the camera set up in front of her", tall: true },
-    ],
-    credit: "Filmed by ByNic, who specialise in natural transformation stories. No scripts, no actors, small crew.",
+    detail: {
+      body: "Kind words about your clinic are nice. A stranger in pain needs to hear someone say: I was where you are, here is what happened, and here is where I am now. A story like that does what no ad copy and no star rating can. It lets a person see themselves getting better, before they ever call. Patient recoveries are the strongest version, and there are others: your team explaining how they work, what a first visit is like, the clinic on a normal day.",
+      how: ["Where someone started: the pain, the fear, the things they had stopped doing.", "What it is actually like to be treated by you, in your rooms, with your team.", "Where they are now, said in their own words, on camera, with nothing scripted."],
+      photos: [
+        { src: "/images/physio/anthony-session-floor.jpg", alt: "A practitioner guiding a client through a shoulder exercise during a filmed session", tall: false },
+        { src: "/images/physio/natasha-interview-bts.jpg", alt: "Behind the scenes of a patient interview, with the camera set up in front of her", tall: true },
+      ],
+      credit: "Filmed by ByNic, who specialise in natural transformation stories. No scripts, no actors, small crew.",
+    },
     moreHeader: "Stories told the way we tell them",
   },
   results: {
