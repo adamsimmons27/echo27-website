@@ -33,19 +33,20 @@ export const gta: StoryContent = {
   },
   offer: {
     eyebrow: "What you get",
-    header: "Every month, three things.",
+    header: "Every month, four things.",
     intro: "",
     parts: [
       { tone: "bg-peach", title: "One filming day", body: "A videographer at your business. Your customers, your team, the work." },
       { tone: "bg-sky", title: "Google and Meta ads", body: "Built from the footage, managed every week." },
       { tone: "bg-mint", title: "Social posts", body: "Planned, posted, and replied to." },
+      { tone: "bg-butter", title: "Consistent results", body: "Ads and posts go out every month, not when someone remembers. You get one short report on what came in." },
     ],
   },
   steps: {
     eyebrow: "How it works",
-    header: "You show up. We do the rest.",
+    header: "One hour of your time a month. We do the rest.",
     items: [
-      { title: "We film.", body: "A few hours at your business. No script." },
+      { title: "We film.", body: "A videographer at your business. You give it about an hour. No script." },
       { title: "We cut.", body: "The footage becomes your ads and posts." },
       { title: "We run it.", body: "Ads live, posts scheduled, one short report to you." },
     ],

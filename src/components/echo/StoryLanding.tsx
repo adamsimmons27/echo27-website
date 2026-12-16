@@ -113,7 +113,7 @@ export function StoryLanding({ content }: { content: StoryContent }) {
         {/* The offer */}
         <Section id="offer" tone="light" labelledBy={`${c.id}-offer`} className="pt-0 sm:pt-0 lg:pt-0">
           <SectionHead id={`${c.id}-offer`} eyebrow={c.offer.eyebrow} header={c.offer.header} intro={c.offer.intro} />
-          <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
+          <ul className={`slab slab-grid mt-12 grid-cols-1 ${c.offer.parts.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {c.offer.parts.map((p) => (
               <li key={p.title} className={`${p.tone} p-6 md:p-7`}>
                 <h3 className="headline headline-md">{p.title}</h3>
