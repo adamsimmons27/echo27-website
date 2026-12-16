@@ -27,11 +27,12 @@ export type StoryContent = {
   stories: Story[];
   hero: { eyebrow: string; headline: string; mark: string; subhead: string; watch: string; reassurance: string };
   offer: { eyebrow: string; header: string; intro: string; parts: { tone: Tone; title: string; body: string }[] };
+  steps?: { eyebrow: string; header: string; items: { title: string; body: string }[] };
   problem?: { header: string; intro: string; feelings: { title: string; body: string }[] };
   after?: { eyebrow: string; header: string; intro: string; cards: { tone: Tone; title: string; body: string }[]; photo: { src: string; alt: string } };
   story: { eyebrow: string; header: string; intro?: string; detail?: { body: string; how: string[]; photos: { src: string; alt: string; tall: boolean }[]; credit: string }; moreHeader?: string };
   results?: { eyebrow: string; stats: { value: string; label: string; body: string }[]; disclaimer: string };
-  proof: { eyebrow: string; header: string; intro: string; person: string; videos?: { eyebrow: string; people: string[] } };
+  proof: { eyebrow: string; header: string; intro: string; person: string; videos?: { people: string[] } };
   closing: { eyebrow: string; header: string; body: string };
   form: {
     name: string;
@@ -122,6 +123,21 @@ export function StoryLanding({ content }: { content: StoryContent }) {
           </ul>
         </Section>
 
+        {/* How it works, when the page has it */}
+        {c.steps && (
+        <Section id="how" tone="dark" labelledBy={`${c.id}-how`}>
+          <SectionHead id={`${c.id}-how`} eyebrow={c.steps.eyebrow} header={c.steps.header} dark />
+          <ul className="slab slab-grid mt-12 grid-cols-1 lg:grid-cols-3">
+            {c.steps.items.map((k) => (
+              <li key={k.title} className="bg-surface p-6 text-foreground md:p-7">
+                <h3 className="headline headline-md">{k.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{k.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+        )}
+
         {/* The owner's month today */}
         {c.problem && (
         <Section id="today" tone="dark" labelledBy={`${c.id}-today`}>
@@ -201,7 +217,6 @@ export function StoryLanding({ content }: { content: StoryContent }) {
           <SectionHead id={`${c.id}-proof`} eyebrow={c.proof.eyebrow} header={c.proof.header} intro={c.proof.intro} />
           {c.proof.videos && (
             <div className="mt-12">
-              <p className="eyebrow mb-6 justify-center">{c.proof.videos.eyebrow}</p>
               <VideoTestimonials items={c.proof.videos.people.map(videoBy)} columns={2} showResult={false} className="mx-auto max-w-4xl" />
             </div>
           )}
