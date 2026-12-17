@@ -6,7 +6,7 @@ import { Section } from "@/components/cmo/Section";
 import { CtaButton } from "@/components/cmo/CtaButton";
 import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
-import { Byline, VideoTestimonials, videoBy, writtenBy } from "@/components/echo/Testimonials";
+import { VideoTestimonials, WrittenQuotes, videoBy, written } from "@/components/echo/Testimonials";
 import { StoryBookingForm, VslSlot, type Story, type Vsl } from "@/components/echo/StoryLanding";
 import { track } from "@/lib/tracking";
 
@@ -73,11 +73,9 @@ const FORM = {
   },
 };
 
-const WRITTEN = "Lou Jimenez";
 const VIDEO_PEOPLE = ["Marc Lafleur", "Molly Kauffman", "Marc Steiniger", "Thibaut Bannelier"];
 
 export function GtaStoryLanding() {
-  const person = writtenBy(WRITTEN);
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b-2 border-foreground bg-background md:sticky md:top-0 md:z-40">
@@ -231,12 +229,9 @@ export function GtaStoryLanding() {
             <p className="lede mt-5 text-muted-foreground">A few perspectives from the businesses we work with.</p>
           </div>
           <VideoTestimonials items={VIDEO_PEOPLE.map(videoBy)} columns={2} showResult={false} className="mx-auto mt-12 max-w-4xl" />
-          <figure className="slab mx-auto mt-10 w-full max-w-4xl bg-surface p-7 sm:p-9">
-            <blockquote className="text-[19px] leading-relaxed sm:text-[21px]">&ldquo;{person.quote}&rdquo;</blockquote>
-            <figcaption className="mt-6">
-              <Byline person={person} />
-            </figcaption>
-          </figure>
+          <div className="mt-12">
+            <WrittenQuotes items={written} columns={3} showResult={false} />
+          </div>
         </Section>
 
         {/* Final call and the form */}
