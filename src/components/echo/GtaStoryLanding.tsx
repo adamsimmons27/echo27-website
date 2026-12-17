@@ -38,6 +38,12 @@ const SERVICES = [
   { title: "Tracking & Reporting", body: "See how much you're spending, how many leads you're generating and what each customer costs." },
 ];
 
+const OFFER = [
+  { src: "/images/gta-story/waza-van-arrival.jpg", alt: "A WAZA Home Comfort van arriving at a job, filmed by ByNic", line: "A filming day every month." },
+  { src: "/images/gta-story/door-greeting.jpg", alt: "A business owner greeting a customer at the door", line: "Ads and social, run for you." },
+  { src: "/images/gta-story/production-setup.jpg", alt: "Cameras and lights set up inside a client's workshop", line: "About an hour of your time." },
+];
+
 const FORM = {
   id: "gta",
   form: {
@@ -109,29 +115,25 @@ export function GtaStoryLanding() {
           </Container>
         </section>
 
-        {/* The offer, in one breath, beside a still from a shoot. */}
+        {/* The offer: one line each, three stills from a shoot. */}
         <section id="offer" aria-labelledby="gta-offer" className="mt-14 border-y-2 border-foreground bg-surface-alt py-14 sm:mt-16 sm:py-16 lg:mt-20 lg:py-20">
           <Container>
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <figure className="lg:col-span-5">
-                <img src="/images/gta-story/production-setup.jpg" alt="Cameras and lights set up inside a client's workshop for a ByNic shoot" className="slab aspect-[4/3] w-full object-cover" loading="lazy" />
-              </figure>
-              <div className="lg:col-span-7">
-                <h2 id="gta-offer" className="headline headline-lg max-w-[14ch]">
-                  One monthly program. Your whole marketing.
-                </h2>
-                <p className="lede mt-6 max-w-[54ch]">
-                  Each month our videographer spends a day at your business. We turn that footage into your Google and Meta ads and your social posts, run all of it, and send you a short report on what it brought in.
-                </p>
-                <ul className="mt-8 max-w-[54ch] border-t-2 border-foreground" data-stagger>
-                  {["A filming day every month", "Ads and social, run for you", "About an hour of your time"].map((line) => (
-                    <li key={line} className="border-b-2 border-foreground py-3 text-[16px] font-bold sm:text-[17px]">
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 id="gta-offer" className="headline headline-lg">
+                One monthly program. Your whole marketing.
+              </h2>
+              <p className="lede mx-auto mt-5 max-w-[58ch] text-muted-foreground">
+                Our videographer spends a day at your business each month. We turn the footage into your Google and Meta ads and your social posts, run all of it, and report what it brought in.
+              </p>
             </div>
+            <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8" data-stagger>
+              {OFFER.map((o) => (
+                <li key={o.line}>
+                  <img src={o.src} alt={o.alt} className="slab aspect-[4/3] w-full object-cover" loading="lazy" />
+                  <p className="mt-3 text-[17px] font-bold">{o.line}</p>
+                </li>
+              ))}
+            </ul>
           </Container>
         </section>
 
