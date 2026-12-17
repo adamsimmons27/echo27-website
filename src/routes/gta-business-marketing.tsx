@@ -3,9 +3,9 @@ import { GtaStoryLanding } from "@/components/echo/GtaStoryLanding";
 import { tagScripts } from "@/lib/tagScripts";
 
 const URL = "https://echo-27.com/gta-business-marketing";
-const TITLE = "We Run Your Ads and Social, Filmed at Your Business | Echo 27";
+const TITLE = "Tell Your Story, Grow Your Business | Echo 27";
 const DESCRIPTION =
-  "Echo 27 runs your Google ads, Meta ads, and social for a monthly fee, built from footage a videographer films at your business every month. For businesses in the GTA.";
+  "Echo 27 combines professional video production, social media management and performance marketing to help GTA businesses attract more customers and grow their revenue.";
 
 const jsonLd = {
   "@context": "https://schema.org",

@@ -343,7 +343,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 const BASE_LABELS: Record<Field, string> = { name: "Name", company: "Business name", email: "Email", phone: "Phone" };
 
 /** Booking form. Posts to the GoHighLevel webhook with the page's form name. */
-function StoryBookingForm({ content }: { content: StoryContent }) {
+export function StoryBookingForm({ content }: { content: Pick<StoryContent, "id" | "form"> }) {
   const f = content.form;
   const LABELS: Record<Field, string> = { ...BASE_LABELS, company: f.companyLabel };
   const [errors, setErrors] = useState<Errors>({});
