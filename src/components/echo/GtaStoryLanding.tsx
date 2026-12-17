@@ -25,6 +25,7 @@ const WORK: Story[] = [
 const VSL: Vsl = { src: "", poster: "" };
 
 const NAV = [
+  { href: "#offer", label: "The offer" },
   { href: "#work", label: "Our work" },
   { href: "#services", label: "What we do" },
   { href: "#clients", label: "Client results" },
@@ -108,7 +109,33 @@ export function GtaStoryLanding() {
           </Container>
         </section>
 
-        {/* Our work: the films, straight under the hero. */}
+        {/* The offer, in one breath, beside a still from a shoot. */}
+        <section id="offer" aria-labelledby="gta-offer" className="mt-14 border-y-2 border-foreground bg-surface-alt py-14 sm:mt-16 sm:py-16 lg:mt-20 lg:py-20">
+          <Container>
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              <figure className="lg:col-span-5">
+                <img src="/images/gta-story/production-setup.jpg" alt="Cameras and lights set up inside a client's workshop for a ByNic shoot" className="slab aspect-[4/3] w-full object-cover" loading="lazy" />
+              </figure>
+              <div className="lg:col-span-7">
+                <h2 id="gta-offer" className="headline headline-lg max-w-[14ch]">
+                  One monthly program. Your whole marketing.
+                </h2>
+                <p className="lede mt-6 max-w-[54ch]">
+                  Each month our videographer spends a day at your business. We turn that footage into your Google and Meta ads and your social posts, run all of it, and send you a short report on what it brought in.
+                </p>
+                <ul className="mt-8 max-w-[54ch] border-t-2 border-foreground" data-stagger>
+                  {["A filming day every month", "Ads and social, run for you", "About an hour of your time"].map((line) => (
+                    <li key={line} className="border-b-2 border-foreground py-3 text-[16px] font-bold sm:text-[17px]">
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* Our work: the films. */}
         <section id="work" aria-labelledby="gta-work" className="pt-14 sm:pt-16 lg:pt-20">
           <Container>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
