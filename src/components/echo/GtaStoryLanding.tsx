@@ -7,14 +7,14 @@ import { CtaButton } from "@/components/cmo/CtaButton";
 import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
 import { Byline, VideoTestimonials, videoBy, writtenBy } from "@/components/echo/Testimonials";
-import { StoryBookingForm, type Story } from "@/components/echo/StoryLanding";
+import { StoryBookingForm, VslSlot, type Story, type Vsl } from "@/components/echo/StoryLanding";
 import { track } from "@/lib/tracking";
 
 /**
  * /gta-business-marketing. Echo 27 as a production studio and a performance marketing agency in one: stories found
  * inside a business, produced as video, distributed through paid and organic channels, with the results feeding the
  * next round of creative. Copy is supplied and kept as written. Videos and photos are ByNic's work from bynic.ca.
- * The hero video slot stays out of the page until there is a real video to put in it.
+ * The VSL sits at the top of the hero. Set VSL.src to an .mp4 path or a YouTube, Loom, or Vimeo embed URL.
  */
 const WORK: Story[] = [
   { id: "1211788457", hash: "7b70f36fbe", poster: "/images/gta-story/story-waza-operates.jpg", title: "How WAZA runs an installation", who: "WAZA Home Comfort", length: "1:51" },
@@ -22,6 +22,8 @@ const WORK: Story[] = [
   { id: "1182663356", hash: "83cffab88e", poster: "/images/gta-story/story-exquisite.jpg", title: "A finished kitchen, room by room", who: "Exquisite Renovations", length: "0:41" },
   { id: "1182671033", hash: "44813d9652", poster: "/images/gta-story/story-smith.jpg", title: "Smith and Stevenson on their CRM", who: "Smith and Stevenson", length: "3:16" },
 ];
+
+const VSL: Vsl = { src: "", poster: "" };
 
 const NAV = [
   { href: "#work", label: "Our work" },
@@ -101,7 +103,7 @@ export function GtaStoryLanding() {
       <main className="pb-20 md:pb-0">
         {/* Hero: typographic, with the first film as the visual anchor. */}
         <section id="top" aria-labelledby="gta-hero" className="bg-background">
-          <Container className="pt-14 text-center sm:pt-20 lg:pt-24">
+          <Container className="pt-14 pb-4 text-center sm:pt-20 lg:pt-24">
             <p className="eyebrow justify-center">For businesses across the Greater Toronto Area</p>
             <h1 id="gta-hero" className="headline headline-xl mx-auto mt-6 max-w-[16ch]">
               Tell your story, <span className="hl">grow your business.</span>
@@ -109,6 +111,9 @@ export function GtaStoryLanding() {
             <p className="lede mx-auto mt-7 max-w-[62ch] text-muted-foreground">
               We combine professional video production, social media management and performance marketing to help GTA businesses attract more customers and grow their revenue.
             </p>
+            <div className="mx-auto mt-10 max-w-[880px]">
+              <VslSlot vsl={VSL} title="Echo 27 on storytelling and performance marketing" />
+            </div>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <CtaButton location="hero" targetId="book" className="w-full sm:w-auto sm:px-7 sm:py-4 sm:text-[17px]">
                 Book a Strategy Call
@@ -117,9 +122,6 @@ export function GtaStoryLanding() {
                 Explore Our Work
               </a>
             </div>
-          </Container>
-          <Container className="mt-12 sm:mt-16">
-            <WorkPlayer story={WORK[0]} featured />
           </Container>
         </section>
 
@@ -155,8 +157,8 @@ export function GtaStoryLanding() {
             <p className="lede mt-5 text-muted-foreground">A collection of stories from businesses, their people and their customers.</p>
             <p className="mt-3 text-[15px] font-semibold">Produced in partnership with ByNic.</p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-3" data-stagger>
-            {WORK.slice(1).map((s) => (
+          <div className="mt-12 grid gap-8 md:grid-cols-2" data-stagger>
+            {WORK.map((s) => (
               <WorkPlayer key={s.id} story={s} />
             ))}
           </div>

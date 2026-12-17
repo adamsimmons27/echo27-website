@@ -277,7 +277,7 @@ export function StoryLanding({ content }: { content: StoryContent }) {
 }
 
 /** The VSL: an embed or an mp4 when VSL.src is set, otherwise a marked frame. */
-function VslSlot({ vsl: VSL, title }: { vsl: Vsl; title: string }) {
+export function VslSlot({ vsl: VSL, title }: { vsl: Vsl; title: string }) {
   const isEmbed = /youtube\.com|youtu\.be|loom\.com|vimeo\.com/.test(VSL.src);
   return (
     <div className="slab overflow-hidden bg-foreground">
