@@ -26,7 +26,7 @@ const VSL: Vsl = { src: "", poster: "" };
 
 const NAV = [
   { href: "#offer", label: "The offer" },
-  { href: "#work", label: "Our work" },
+  { href: "#work", label: "What it looks like" },
   { href: "#services", label: "What we do" },
   { href: "#clients", label: "Client results" },
 ];
@@ -140,7 +140,7 @@ export function GtaStoryLanding() {
           <Container>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h2 id="gta-work" className="headline headline-lg">
-                Our work.
+                What it looks like.
               </h2>
               <p className="text-[15px] font-semibold text-muted-foreground">Produced in partnership with ByNic.</p>
             </div>
