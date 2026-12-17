@@ -5,7 +5,7 @@ import { tagScripts } from "@/lib/tagScripts";
 const URL = "https://echo-27.com/gta-business-marketing";
 const TITLE = "Tell Your Story, Grow Your Business | Echo 27";
 const DESCRIPTION =
-  "Echo 27 combines professional video production, social media management and performance marketing to help GTA businesses attract more customers and grow their revenue.";
+  "We film your business, manage your social media and run advertising campaigns that bring you new customers. One day of filming each month, about an hour of your time. For businesses in the GTA.";
 
 const jsonLd = {
   "@context": "https://schema.org",
