@@ -12,8 +12,8 @@ import { track } from "@/lib/tracking";
 /**
  * /gta-business-marketing. Short and visual: hero and VSL, the four films, what we do, client results, the form.
  * The films carry the storytelling; the copy carries the commercial value. Copy is supplied and kept as written.
- * Videos are ByNic's work from bynic.ca. The VSL slot renders only once VSL.src is set to an .mp4 path or a
- * YouTube, Loom, or Vimeo embed URL.
+ * Videos are ByNic's work from bynic.ca. The VSL sits at the top; set VSL.src to an .mp4 path or a YouTube, Loom,
+ * or Vimeo embed URL.
  */
 const WORK: Story[] = [
   { id: "1211788457", hash: "7b70f36fbe", poster: "/images/gta-story/story-waza-operates.jpg", title: "How WAZA runs an installation", who: "WAZA Home Comfort", length: "1:51" },
@@ -93,12 +93,10 @@ export function GtaStoryLanding() {
             <p className="lede mx-auto mt-7 max-w-[56ch] text-muted-foreground">
               We film your business, manage your social media and run advertising campaigns that bring you new customers.
             </p>
-            <p className="mx-auto mt-6 inline-block border-2 border-foreground bg-butter px-4 py-2 text-[15px] font-bold sm:text-[16px]">One day of filming each month. About an hour of your time.</p>
-            {VSL.src && (
-              <div className="mx-auto mt-10 max-w-[880px]">
-                <VslSlot vsl={VSL} title="Echo 27 on storytelling and performance marketing" />
-              </div>
-            )}
+            <p className="mt-5 text-[17px] font-bold sm:text-[18px]">One day of filming each month. About an hour of your time.</p>
+            <div className="mx-auto mt-10 max-w-[880px]">
+              <VslSlot vsl={VSL} title="Echo 27 on storytelling and performance marketing" />
+            </div>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <CtaButton location="hero" targetId="book" className="w-full sm:w-auto sm:px-7 sm:py-4 sm:text-[17px]">
                 Book a Strategy Call
