@@ -120,10 +120,10 @@ export function GtaStoryLanding() {
           <Container>
             <div className="mx-auto max-w-3xl text-center">
               <h2 id="gta-offer" className="headline headline-lg">
-                One monthly program. Your whole marketing.
+                We film your business once a month. <span className="hl">You get measurable, consistent results.</span>
               </h2>
               <p className="lede mx-auto mt-5 max-w-[58ch] text-muted-foreground">
-                Our videographer spends a day at your business each month. We turn the footage into your Google and Meta ads and your social posts, run all of it, and report what it brought in.
+                Our videographer spends a day on site. We turn the footage into your Google and Meta ads and your social posts, run all of it for you, and report every month on what it brought in.
               </p>
             </div>
             <ul className="mt-10 grid gap-6 md:grid-cols-3 md:gap-8" data-stagger>
