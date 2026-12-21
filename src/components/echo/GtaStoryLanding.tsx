@@ -19,7 +19,7 @@ const WORK: Story[] = [
   { id: "1211788457", hash: "7b70f36fbe", poster: "/images/gta-story/story-waza-operates.jpg", title: "How WAZA runs an installation", who: "WAZA Home Comfort", length: "1:51" },
   { id: "1233414326", hash: "926e8b1229", poster: "/images/gta-story/story-reno.jpg", title: "A homeowner on their renovation", who: "Renovation client", length: "2:38" },
   { id: "1182663356", hash: "83cffab88e", poster: "/images/gta-story/story-exquisite.jpg", title: "A finished kitchen, room by room", who: "Exquisite Renovations", length: "0:41" },
-  { id: "1182671033", hash: "44813d9652", poster: "/images/gta-story/story-smith.jpg", title: "Smith and Stevenson on their CRM", who: "Smith and Stevenson", length: "3:16" },
+  { id: "1182664172", hash: "ba04283f35", poster: "/images/physio/story-natasha.jpg", title: "Natasha's transformation", who: "Rebuild Performance", length: "6:16" },
 ];
 
 const VSL: Vsl = { src: "", poster: "" };
