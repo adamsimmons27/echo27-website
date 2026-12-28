@@ -22,7 +22,7 @@ const WORK: Story[] = [
   { id: "1182664172", hash: "ba04283f35", poster: "/images/physio/story-natasha.jpg", title: "Natasha's transformation", who: "Rebuild Performance", length: "6:16" },
 ];
 
-const VSL: Vsl = { src: "", poster: "" };
+const VSL: Vsl = { src: "/videos/gta-business-vsl.mp4", poster: "/images/gta-story/vsl-poster.jpg" };
 
 const NAV = [
   { href: "#offer", label: "The offer" },
