@@ -52,8 +52,8 @@ const FORM = {
     companyLabel: "Business name",
     submit: "Book a Strategy Call",
     sending: "Sending",
-    fine: "We reply within one business day. No spam, no newsletters.",
-    success: { title: "Thanks, we have it.", body: "We will be in touch within one business day to find a time." },
+    fine: "No spam, no newsletters.",
+    success: { title: "Thanks, we have it.", body: "We will be in touch to find a time." },
     errors: {
       required: "Please fill this in.",
       email: "Please enter a valid email address.",
