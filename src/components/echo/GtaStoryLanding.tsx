@@ -144,7 +144,7 @@ export function GtaStoryLanding() {
               <h2 id="gta-work" className="headline headline-lg">
                 What it looks like.
               </h2>
-              <p className="text-[15px] font-semibold text-muted-foreground">Produced in partnership with ByNic.</p>
+              <p className="text-[15px] font-semibold text-muted-foreground">Produced by <a href="https://bynic.ca" target="_blank" rel="noopener noreferrer" className="text-foreground underline underline-offset-4 decoration-2 hover:decoration-primary">ByNic</a>.</p>
             </div>
             <div className="mt-8 grid gap-6 md:grid-cols-2 md:gap-8" data-stagger>
               {WORK.map((s) => (
