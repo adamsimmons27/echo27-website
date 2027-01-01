@@ -8,7 +8,7 @@ import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
 import { money0 } from "@/components/echo/calc/CalcKit";
 import { getAttribution } from "@/lib/attribution";
-import { track } from "@/lib/tracking";
+import { lead, track } from "@/lib/tracking";
 
 /** PLACEHOLDER: the demo line visitors can call to hear the receptionist. Leave empty until one exists. */
 const DEMO_PHONE: string = "";
@@ -552,6 +552,7 @@ function VoiceAiForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       track("form_submit", { form: "voice-ai", business_type: data.business_type });
+      lead({ form: "voice-ai" });
       setStatus("sent");
     } catch {
       setStatus("error");

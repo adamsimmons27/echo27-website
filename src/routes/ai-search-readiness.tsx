@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, ExternalLink, HelpCircle, Lock, Minus, X } from "lucide-react";
 import { CalcPage } from "@/components/echo/calc/CalcKit";
 import { captureAttribution, getAttribution } from "@/lib/attribution";
-import { tagScripts } from "@/lib/tagScripts";
-import { track } from "@/lib/tracking";
+import { lead, track } from "@/lib/tracking";
 import {
   CATEGORIES,
   CONSENT_TEXT,
@@ -32,7 +31,6 @@ export const Route = createFileRoute("/ai-search-readiness")({
       { property: "og:url", content: PAGE_URL },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
-    scripts: tagScripts,
   }),
   component: Page,
 });
@@ -385,6 +383,7 @@ function LeadForm({ teaser, onUnlock }: { teaser: Teaser; onUnlock: (report: Rep
       const json = (await res.json()) as { ok: boolean; report?: Report; error?: string };
       if (!json.ok || !json.report) throw new Error(json.error || "failed");
       track("readiness_lead_submitted", { category: teaser.category, score: teaser.score ?? "unverified", consent });
+      lead({ form: "ai-search-readiness" });
       onUnlock(json.report);
     } catch (err) {
       setError(err instanceof Error && err.message !== "failed" ? err.message : "That didn't send. Give it another try in a moment.");

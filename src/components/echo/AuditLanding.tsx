@@ -6,6 +6,7 @@ import { Testimonials } from "@/components/echo/Testimonials";
 import { stats } from "@/components/echo/Results";
 import { Footer } from "@/components/echo/Footer";
 import { CountUp } from "@/components/echo/Motion";
+import { lead } from "@/lib/tracking";
 
 // Drop your video in here. An .mp4 path renders a native player; a YouTube, Loom, or Vimeo
 // embed URL renders an iframe. Leave src empty and the page shows a clearly marked slot.
@@ -107,6 +108,7 @@ function AuditForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       setSentTo(String(data.email));
+      lead({ form: "free-audit" });
       setStatus("sent");
     } catch {
       setStatus("error");

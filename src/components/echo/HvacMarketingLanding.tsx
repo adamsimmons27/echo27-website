@@ -8,7 +8,7 @@ import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
 import { VideoTestimonials, videoBy } from "@/components/echo/Testimonials";
 import { getAttribution } from "@/lib/attribution";
-import { track } from "@/lib/tracking";
+import { lead, track } from "@/lib/tracking";
 
 /** PLACEHOLDER: the hero video. An .mp4 path or a YouTube, Loom, or Vimeo embed URL. Empty shows a marked frame. */
 const VIDEO = { src: "", poster: "" };
@@ -354,6 +354,7 @@ function HvacBookingForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       track("form_submit", { form: "hvac", revenue: data.revenue });
+      lead({ form: "hvac" });
       setStatus("sent");
     } catch {
       setStatus("error");

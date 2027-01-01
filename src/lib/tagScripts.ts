@@ -1,4 +1,4 @@
-/** Meta Pixel and GA4, as route head scripts. Each tag loads only when its id is set; events go through src/lib/tracking.ts. */
+/** Meta Pixel and GA4, loaded site-wide from the root route head. Each tag loads only when its id is set; events go through src/lib/tracking.ts. */
 const PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID as string | undefined;
 const GA4_ID = import.meta.env.VITE_GA4_ID as string | undefined;
 

@@ -8,7 +8,7 @@ import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
 import { Byline, VideoTestimonials, videoBy, writtenBy } from "@/components/echo/Testimonials";
 import { getAttribution } from "@/lib/attribution";
-import { track } from "@/lib/tracking";
+import { lead, track } from "@/lib/tracking";
 
 /**
  * Shared layout for the story-marketing pages (physio and chiro clinics, GTA businesses): a centred promise and VSL,
@@ -379,6 +379,7 @@ export function StoryBookingForm({ content }: { content: Pick<StoryContent, "id"
       });
       if (!res.ok) throw new Error(String(res.status));
       track("form_submit", { form: f.name });
+      lead({ form: f.name });
       setStatus("sent");
     } catch {
       setStatus("error");

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { GtaStoryLanding } from "@/components/echo/GtaStoryLanding";
-import { tagScripts } from "@/lib/tagScripts";
 
 const URL = "https://echo-27.com/gta-business-marketing";
 const TITLE = "Tell Your Story, Grow Your Business | Echo 27";
@@ -36,7 +35,7 @@ export const Route = createFileRoute("/gta-business-marketing")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }, ...tagScripts],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
   component: GtaStoryLanding,
 });

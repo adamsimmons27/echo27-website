@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { getAttribution } from "@/lib/attribution";
-import { track } from "@/lib/tracking";
+import { lead, track } from "@/lib/tracking";
 import type { LandingContent } from "@/content/types";
 
 const WEBHOOK_URL = import.meta.env.VITE_GHL_WEBHOOK_URL as string | undefined;
@@ -60,6 +60,7 @@ export function BookingForm({ form }: { form: LandingContent["booking"]["form"] 
       });
       if (!res.ok) throw new Error(String(res.status));
       track("form_submit", { form: "growth-audit", trade: data.trade, revenue: data.revenue });
+      lead({ form: "growth-audit" });
       setStatus("sent");
     } catch {
       setStatus("error");

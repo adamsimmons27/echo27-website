@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { lead } from "@/lib/tracking";
 
 export const BOOKING_EVENT = "open-booking-modal";
 
@@ -92,6 +93,7 @@ export function BookingModal() {
         }),
       });
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
+      lead({ form: "application" });
       setStatus("sent");
     } catch {
       setStatus("error");

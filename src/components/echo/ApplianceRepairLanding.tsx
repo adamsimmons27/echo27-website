@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Phone, Check, Plus, Minus } from "lucide-react";
+import { lead } from "@/lib/tracking";
 
 /**
  * Echo 27 — Marketing for Appliance Repair Businesses
@@ -209,6 +210,7 @@ function LeadForm() {
 
     await new Promise((r) => setTimeout(r, 400));
     setLoading(false);
+    lead({ form: "appliance-repair" });
     setSubmitted(true);
   };
 

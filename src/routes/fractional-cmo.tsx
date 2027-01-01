@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { fractionalCmo as content } from "@/content/fractional-cmo";
 import { landingJsonLd } from "@/components/cmo/jsonLd";
 import { FractionalCmoLanding } from "@/components/cmo/FractionalCmoLanding";
-import { tagScripts } from "@/lib/tagScripts";
 
 export const Route = createFileRoute("/fractional-cmo")({
   head: () => ({
@@ -18,7 +17,6 @@ export const Route = createFileRoute("/fractional-cmo")({
     links: [{ rel: "canonical", href: content.meta.url }],
     scripts: [
       { type: "application/ld+json", children: JSON.stringify(landingJsonLd(content, content.meta.url)) },
-      ...tagScripts,
     ],
   }),
   component: Page,

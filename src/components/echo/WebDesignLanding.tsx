@@ -8,7 +8,7 @@ import { CtaButton } from "@/components/cmo/CtaButton";
 import { Analytics } from "@/components/cmo/Analytics";
 import { Footer } from "@/components/echo/Footer";
 import { getAttribution } from "@/lib/attribution";
-import { track } from "@/lib/tracking";
+import { lead, track } from "@/lib/tracking";
 
 /**
  * Web design and hosting at /web-design. One upfront fee for design and build, one monthly fee for hosting and care.
@@ -343,6 +343,7 @@ function WebDesignForm() {
       });
       if (!res.ok) throw new Error(String(res.status));
       track("form_submit", { form: "website", need: data.need });
+      lead({ form: "website" });
       setStatus("sent");
     } catch {
       setStatus("error");

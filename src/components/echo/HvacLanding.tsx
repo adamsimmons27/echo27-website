@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Check, X } from "lucide-react";
 import logo from "@/assets/echo27-logo.png";
 import { Footer } from "@/components/echo/Footer";
+import { lead } from "@/lib/tracking";
 
 // PLACEHOLDER: swap for your real endpoint. The form POSTs JSON with the field names below.
 const FORM_ENDPOINT = "https://example.com/hvac-fit-call";
@@ -129,6 +130,7 @@ export function HvacLanding() {
         body: JSON.stringify({ ...data, source: "echo-27.com/hvac", submittedAt: new Date().toISOString() }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      lead({ form: "hvac-landing" });
       setStatus("sent");
     } catch {
       setStatus("error");

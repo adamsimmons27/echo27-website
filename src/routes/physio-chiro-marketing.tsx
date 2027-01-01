@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PhysioChiroLanding } from "@/components/echo/PhysioChiroLanding";
-import { tagScripts } from "@/lib/tagScripts";
 
 const URL = "https://echo-27.com/physio-chiro-marketing";
 const TITLE = "Turn Patient Recovery Stories Into New Patients | Echo 27";
@@ -36,7 +35,7 @@ export const Route = createFileRoute("/physio-chiro-marketing")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: URL }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }, ...tagScripts],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
   component: PhysioChiroLanding,
 });
